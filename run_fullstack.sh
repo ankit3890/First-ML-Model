@@ -11,12 +11,14 @@ trap cleanup SIGINT SIGTERM
 
 echo "Starting FastAPI Backend..."
 # Run backend in background using the local venv
-"/media/alex/20B29C68B29C43E6/Users/ankit/Desktop/python/Machine Learning/EDA, cleaning, extraction/Practice/.venv/bin/python" -m uvicorn api:app --reload --port 8000 &
+"/media/alex/20B29C68B29C43E6/Users/ankit/Desktop/python/Machine Learning/EDA, cleaning, extraction/Practice/.venv/bin/python" -m uvicorn api.index:app --reload --port 8000 &
 BACKEND_PID=$!
 
-echo "Starting React Frontend..."
-cd frontend
-npm run dev -- --host &
+# Start Frontend in background
+echo "Starting Frontend..."
+# Setup for Node 18 compatibility already handled in package.json/vite.config
+# Frontend is now in root
+npm run dev &
 FRONTEND_PID=$!
 
 echo "Servers are running!"
